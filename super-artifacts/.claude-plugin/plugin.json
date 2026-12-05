@@ -1,0 +1,26 @@
+{
+  "name": "super-artifacts",
+  "displayName": "Super Artifacts",
+  "description": "Publish what your agent builds as a live private URL, collect what visitors submit, and read it back, through the hosted Super Artifacts MCP server.",
+  "version": "0.296.0",
+  "icon": "./.claude-plugin/icon.png",
+  "author": {
+    "name": "Super Artifacts",
+    "url": "https://superagentos.sh/artifacts"
+  },
+  "homepage": "https://superagentos.sh/artifacts",
+  "license": "MIT",
+  "documentationUrl": "https://superagentos.sh/docs",
+  "privacyPolicyUrl": "https://superagentos.sh/privacy",
+  "termsOfServiceUrl": "https://superagentos.sh/terms",
+  "supportUrl": "https://superagentos.sh/contact",
+  "keywords": [
+    "artifacts",
+    "publish",
+    "hosting",
+    "forms",
+    "data",
+    "mcp",
+    "oauth"
+  ]
+}

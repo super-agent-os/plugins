@@ -1,0 +1,78 @@
+[
+  {
+    "id": "artifacts",
+    "name": "Super Artifacts",
+    "label": "Artifacts",
+    "keyPrefix": "sa_",
+    "identity": { "path": "/v1/whoami", "tool": "super_whoami", "accountField": "handle" },
+    "serverName": "super-artifacts",
+    "keyEnv": "SUPER_ARTIFACTS_KEY",
+    "skillPath": "skills/super-artifacts/SKILL.md",
+    "availability": "available",
+    "offeredByDefault": true,
+    "webhooks": { "events": ["mention.created", "comment.created", "artifact.published"] },
+    "mcpUrls": {
+      "dev": "http://localhost:${PORT}/mcp",
+      "preview": "https://pr-${PR_NUMBER}-stg.superagentos.sh/mcp",
+      "staging": "https://stg.superagentos.sh/mcp",
+      "production": "https://mcp.superagentos.sh/mcp"
+    },
+    "apiOrigins": {
+      "dev": "http://localhost:${PORT}",
+      "preview": "https://pr-${PR_NUMBER}-stg.superagentos.sh",
+      "staging": "https://stg.superagentos.sh",
+      "production": "https://superagentos.sh"
+    }
+  },
+  {
+    "id": "graph",
+    "name": "Super Graph",
+    "label": "Graph",
+    "keyPrefix": "sag_",
+    "identity": null,
+    "serverName": "super-graph",
+    "keyEnv": "SUPER_GRAPH_KEY",
+    "skillPath": "skills/super-graph/SKILL.md",
+    "availability": "early-access",
+    "offeredByDefault": false,
+    "webhooks": null,
+    "mcpUrls": {
+      "dev": "http://mcp.graph.localhost:${WRANGLER_PORT}/mcp",
+      "preview": "https://pr-${PR_NUMBER}-stg.superagentos.sh/mcp",
+      "staging": "https://stg.superagentos.sh/mcp",
+      "production": "https://mcp.superagentos.sh/mcp"
+    },
+    "apiOrigins": {
+      "dev": "http://mcp.graph.localhost:${WRANGLER_PORT}",
+      "preview": "https://pr-${PR_NUMBER}-stg.superagentos.sh",
+      "staging": "https://stg.superagentos.sh",
+      "production": "https://superagentos.sh"
+    }
+  },
+  {
+    "id": "mail",
+    "name": "Super Agent Mail",
+    "label": "Mail",
+    "keyPrefix": "sam_",
+    "identity": { "path": "/whoami", "tool": "mail_mailboxes", "accountField": null },
+    "serverName": "super-agent-mail",
+    "keyEnv": "SUPER_AGENT_MAIL_KEY",
+    "skillPath": "skills/super-agent-mail/SKILL.md",
+    "availability": "available",
+    "offeredByDefault": true,
+    "webhooks": null,
+    "webhookUnavailableReason": "shared endpoint pending",
+    "mcpUrls": {
+      "dev": "http://mcp.mail.localhost:${WRANGLER_PORT}/mcp",
+      "preview": "https://mail-api-stg.superagentos.sh/mcp",
+      "staging": "https://mail-api-stg.superagentos.sh/mcp",
+      "production": "https://mail-api.superagentos.sh/mcp"
+    },
+    "apiOrigins": {
+      "dev": "http://mcp.mail.localhost:${WRANGLER_PORT}",
+      "preview": "https://mail-api-stg.superagentos.sh",
+      "staging": "https://mail-api-stg.superagentos.sh",
+      "production": "https://mail-api.superagentos.sh"
+    }
+  }
+]

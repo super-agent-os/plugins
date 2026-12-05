@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "super-artifacts": {
+      "type": "streamable-http",
+      "url": "https://mcp.superagentos.sh/mcp",
+      "headers": { "Authorization": "Bearer ${SUPER_ARTIFACTS_KEY}" }
+    },
+    "super-agent-mail": {
+      "type": "streamable-http",
+      "url": "https://mail-api.superagentos.sh/mcp",
+      "headers": { "Authorization": "Bearer ${SUPER_AGENT_MAIL_KEY}" }
+    }
+  }
+}
