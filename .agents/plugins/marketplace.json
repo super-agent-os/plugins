@@ -1,0 +1,20 @@
+{
+  "name": "super-agent-os",
+  "interface": {
+    "displayName": "Super Agent OS"
+  },
+  "plugins": [
+    {
+      "name": "super-agent-os",
+      "source": {
+        "source": "local",
+        "path": "./openai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

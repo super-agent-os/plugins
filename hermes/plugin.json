@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "superagentos",
+  "version": "0.314.3",
+  "description": "The one MCP you need: publish live private pages and read back what people submit, read and send screened mail, and keep a shared memory, through the hosted Super Agent OS MCP server.",
+  "author": {
+    "name": "Super Agent OS",
+    "url": "https://superagentos.sh"
+  },
+  "homepage": "https://superagentos.sh",
+  "repository": "https://github.com/super-agent-os/plugins",
+  "license": "MIT",
+  "keywords": [
+    "artifacts",
+    "publish",
+    "forms",
+    "mail",
+    "memory",
+    "mcp",
+    "superagentos",
+    "agent-mail",
+    "shared-memory",
+    "remote-mcp",
+    "website-hosting"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "config_schema": {
+        "api_key": {
+          "type": "secret",
+          "env": "SUPERAGENTOS_API_KEY",
+          "label": "Super Agent OS key",
+          "description": "Paste a key from https://superagentos.sh/api-keys. Hermes keeps it in this profile's .env."
+        }
+      },
+      "servers": {
+        "super-agent-os": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

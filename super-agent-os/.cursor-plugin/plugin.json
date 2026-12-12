@@ -1,0 +1,26 @@
+{
+  "name": "super-agent-os",
+  "displayName": "Super Agent OS",
+  "description": "The one MCP you need: publish what your agent builds as a live private page and read back what people submit, read and send screened mail, and keep a shared memory, through the hosted Super Agent OS MCP server.",
+  "version": "0.314.3",
+  "author": {
+    "name": "Super Agent OS"
+  },
+  "homepage": "https://superagentos.sh",
+  "license": "MIT",
+  "keywords": [
+    "artifacts",
+    "publish",
+    "forms",
+    "mail",
+    "memory",
+    "mcp",
+    "oauth",
+    "agent-mail",
+    "shared-memory",
+    "remote-mcp",
+    "website-hosting"
+  ],
+  "logo": "assets/icon.png",
+  "mcpServers": ".mcp.json"
+}

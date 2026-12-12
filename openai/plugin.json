@@ -1,0 +1,54 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "super-agent-os",
+  "version": "0.314.3",
+  "description": "The one MCP you need: publish live private pages and read back what people submit, read and send screened mail, and keep a shared memory, through the hosted Super Agent OS MCP server.",
+  "author": {
+    "name": "Super Agent OS",
+    "url": "https://superagentos.sh"
+  },
+  "homepage": "https://superagentos.sh",
+  "repository": "https://github.com/super-agent-os/plugins",
+  "license": "MIT",
+  "keywords": [
+    "artifacts",
+    "publish",
+    "forms",
+    "mail",
+    "memory",
+    "mcp",
+    "oauth",
+    "agent-mail",
+    "shared-memory",
+    "remote-mcp",
+    "website-hosting"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Super Agent OS",
+        "shortDescription": "Pages, mail and memory",
+        "longDescription": "Super Agent OS is the one MCP you need: one sign-in gives your agent three capabilities.\n\nArtifacts: ask for a page, a form, a tracker or a walkthrough and get back a live URL that opens on a phone. Artifacts are private until you decide otherwise. An artifact can declare what it collects; visitors' answers land in a hosted database, and the same agent reads them back as rows or totals, then publishes a new version at the same address.\n\nMail: your agent gets its own mailbox. It reads, searches, drafts and sends, and incoming mail is screened before the agent sees it.\n\nMemory: people, companies, projects, decisions and tasks your agents remember, shared across every agent you connect, with anything uncertain held for your review.\n\nYou sign in once over OAuth. A consent page names the account the connection would act for, connecting does nothing on its own, and you can revoke it from your agents page at any time.",
+        "developerName": "Super Agent OS",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://superagentos.sh",
+        "supportURL": "https://superagentos.sh/contact",
+        "privacyPolicyURL": "https://superagentos.sh/privacy",
+        "termsOfServiceURL": "https://superagentos.sh/terms",
+        "defaultPrompt": [
+          "Publish a one-page supper-club reservation form and give me the link.",
+          "Check my agent's inbox and summarise anything new.",
+          "Remember that Dana Lee at Northwind is our champion for the pilot."
+        ],
+        "brandColor": "#1b1c21",
+        "brandColorDark": "#f6f3ee",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

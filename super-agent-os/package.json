@@ -1,0 +1,7 @@
+{
+  "name": "super-agent-os",
+  "version": "0.314.3",
+  "private": true,
+  "description": "The one MCP you need: publish what your agent builds as a live private page and read back what people submit, read and send screened mail, and keep a shared memory, through the hosted Super Agent OS MCP server.",
+  "license": "MIT"
+}

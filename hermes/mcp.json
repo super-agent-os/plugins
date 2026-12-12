@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "super-agent-os": {
+      "type": "streamable-http",
+      "url": "https://mcp.superagentos.sh/mcp",
+      "headers": { "Authorization": "Bearer ${SUPERAGENTOS_API_KEY}" }
+    }
+  }
+}

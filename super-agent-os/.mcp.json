@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "super-agent-os": {
+      "type": "http",
+      "url": "https://mcp.superagentos.sh/mcp"
+    }
+  }
+}
