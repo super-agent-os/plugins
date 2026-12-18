@@ -1,0 +1,14 @@
+{
+  "name": "super-agent-os",
+  "owner": {
+    "name": "Super Agent OS",
+    "url": "https://superagentos.sh"
+  },
+  "plugins": [
+    {
+      "name": "super-agent-os",
+      "source": "super-agent-os",
+      "description": "The one MCP you need: publish what your agent builds as a live private page and read back what people submit, read and send screened mail, and keep a shared memory, through the hosted Super Agent OS MCP server."
+    }
+  ]
+}
