@@ -1,0 +1,15 @@
+{
+  "name": "super-agent-os",
+  "description": "Super Agent OS for Claude: the one MCP you need. Publish pages your agent builds and read back what people submit, read and send screened mail, and keep a shared memory. One hosted MCP server, signed in over OAuth.",
+  "owner": {
+    "name": "Super Agent OS",
+    "url": "https://superagentos.sh"
+  },
+  "plugins": [
+    {
+      "name": "super-agent-os",
+      "source": "./super-agent-os",
+      "description": "The hosted Super Agent OS MCP server and its skills for Claude Code, Claude Desktop, Cowork and claude.ai. Artifacts, Mail and Memory through one sign-in."
+    }
+  ]
+}

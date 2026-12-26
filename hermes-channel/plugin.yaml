@@ -1,0 +1,23 @@
+name: superagentos-channel
+label: Super Agent OS agent channel
+kind: platform
+version: "1.0.0"
+description: Connect the Hermes gateway to an agent channel in Super Agent OS.
+provides_tools:
+  - saos_pick
+  - saos_form
+  - saos_confirm
+  - saos_show
+  - saos_steps
+provides_hooks:
+  - on_stream_delta
+  - on_tool_start
+  - post_tool_call
+  - post_api_request
+  - on_session_reset
+requires_env:
+  - name: SUPERAGENTOS_CHANNEL_TOKEN
+    description: Token from the agent channel drawer in Super Agent OS.
+    secret: true
+  - name: SUPERAGENTOS_CHANNEL_URL
+    description: WebSocket URL from the agent channel drawer.
