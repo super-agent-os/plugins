@@ -1,0 +1,49 @@
+{
+  "id": "workspace.create",
+  "title": "Start a workspace",
+  "skill": "classroom",
+  "intents": [
+    "Set up a workspace for a Grade 4 class or classroom",
+    "Set up a workspace for our engineering team",
+    "Set up a ward roster for Ward A",
+    "Create a workspace for the partnerships pipeline"
+  ],
+  "use": "workspaces.create",
+  "steps": [
+    {
+      "operation": "workspaces.create",
+      "do": "Use the requested title and a template that fits. Blank starts empty. Ask only when a missing detail changes the setup.",
+      "args": {
+        "title": "New workspace",
+        "template": "blank"
+      }
+    },
+    {
+      "operation": "workspaces.get",
+      "do": "Read workspace instructions before later writes.",
+      "args": {
+        "project": "Grade 4 class"
+      },
+      "optional": true
+    }
+  ],
+  "doneWhen": "The result names the new workspace and any installed tables and views. Share its workspace link.",
+  "choose": [
+    {
+      "when": ["class", "classroom", "grade", "student", "lesson"],
+      "template": "classroom"
+    },
+    {
+      "when": ["engineering manager", "engineering management", "team planning"],
+      "template": "engineering-manager"
+    },
+    {
+      "when": ["engineering", "software team", "incident"],
+      "template": "engineering"
+    },
+    {
+      "when": ["founder", "company planning", "fundraising"],
+      "template": "founder"
+    }
+  ]
+}

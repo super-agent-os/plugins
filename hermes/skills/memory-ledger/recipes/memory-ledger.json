@@ -1,0 +1,101 @@
+{
+  "id": "memory-ledger",
+  "title": "Calculate totals from saved line items",
+  "intents": [
+    "Calculate billable revenue from hours and rates",
+    "Keep quantity and unit rate as independent inputs",
+    "Recalculate account totals from saved line items",
+    "Value holdings using their stored quantities and prices"
+  ],
+  "skill": "memory-ledger",
+  "steps": [
+    {
+      "operation": "memory.list",
+      "do": "Find the Memory that holds the ledger.",
+      "args": {}
+    },
+    {
+      "operation": "memory.create",
+      "do": "Create a Memory if there is no suitable one. Use its returned ID on later calls.",
+      "args": {
+        "name": "Consulting ledger",
+        "slug": "consulting-ledger"
+      },
+      "optional": true
+    },
+    {
+      "operation": "memory.schema",
+      "do": "Use an existing engagements table if it fits. Check its numeric fields.",
+      "args": {
+        "memory": "consulting-ledger"
+      }
+    },
+    {
+      "operation": "memory.schema_change",
+      "do": "If a engagements table is needed, add it through super_run_destructive with user authorization.",
+      "args": {
+        "memory": "consulting-ledger",
+        "changes": [
+          {
+            "op": "add_table",
+            "table": "engagements",
+            "name": "Engagements",
+            "display_field": "name",
+            "fields": [
+              {
+                "key": "name",
+                "type": "text"
+              },
+              {
+                "key": "hours",
+                "type": "decimal"
+              },
+              {
+                "key": "rate",
+                "type": "decimal"
+              }
+            ]
+          }
+        ]
+      },
+      "optional": true
+    },
+    {
+      "operation": "memory.capture",
+      "do": "Save the hours and hourly rate as separate numbers. Check for held or skipped rows.",
+      "args": {
+        "memory": "consulting-ledger",
+        "records": [
+          {
+            "key": "northstar",
+            "type": "engagements",
+            "values": {
+              "name": "Northstar",
+              "hours": 4,
+              "rate": 125
+            }
+          },
+          {
+            "key": "lantern",
+            "type": "engagements",
+            "values": {
+              "name": "Lantern",
+              "hours": 6,
+              "rate": 150
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operation": "memory.records",
+      "do": "Read the saved numeric inputs and multiply the hours by the rate for each engagement. Sum those products. Follow offset pages until all rows are counted.",
+      "args": {
+        "memory": "consulting-ledger",
+        "table": "engagements",
+        "limit": 50
+      }
+    }
+  ],
+  "doneWhen": "Readback totals 1,400 for the example. Read the rows again after an authorized rate or hour update to get the revised total."
+}

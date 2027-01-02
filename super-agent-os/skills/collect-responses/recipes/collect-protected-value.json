@@ -1,0 +1,103 @@
+{
+  "id": "collect-protected-value",
+  "title": "Collect a protected value",
+  "intents": [
+    "Receive a confidential voucher reference through a restricted form",
+    "Redact sensitive entries in the submission log",
+    "Authorize a vendor request using a stored credential"
+  ],
+  "skill": "collect-responses",
+  "notes": [
+    "Choose the branch before building. Use the private form for visitor intake. Use a Data collection entry and the Secrets store for an approved outbound HTTPS credential.",
+    "A protected form response cannot be used by secrets.use. If software needs the value on the person’s own machine, have the owner enter it directly in that software."
+  ],
+  "steps": [
+    {
+      "operation": "artifacts.publish",
+      "do": "Publish this private form with a secret field.",
+      "args": {
+        "slug": "restricted-voucher-intake",
+        "visibility": "private",
+        "policy": {
+          "policyVersion": 1,
+          "writes": "upsert",
+          "perUser": "single",
+          "read": "own",
+          "retentionDays": 30,
+          "recordCap": {
+            "perVisitor": 1,
+            "perArtifact": 50
+          },
+          "fields": [
+            {
+              "name": "voucher_reference",
+              "type": "text",
+              "required": true,
+              "pii": "secret"
+            }
+          ]
+        },
+        "html": "<!doctype html><html lang=\"en\"><title>Protected intake</title>\n<form><label>Reference <input name=\"voucher_reference\" type=\"password\" required></label><button>Save</button></form><output></output>\n<script>\nconst form = document.querySelector('form')\nconst show = text => { document.querySelector('output').textContent = text }\nform.onsubmit = async event => {\n  event.preventDefault()\n  try {\n    const grant = await fetch('__sa/data-token')\n    if (!grant.ok) throw Error()\n    const {api, token, artifact} = await grant.json()\n    const saved = await fetch(api + '/api/data/artifacts/' + artifact + '/responses', {\n      method: 'POST', headers: {'content-type': 'application/json', authorization: 'Bearer ' + token},\n      body: JSON.stringify(Object.fromEntries(new FormData(form))),\n    })\n    if (!saved.ok) throw Error()\n    form.reset()\n    show('Saved')\n  } catch { show('Could not save') }\n}\n</script></html>"
+      },
+      "optional": true
+    },
+    {
+      "operation": "artifacts.share",
+      "do": "Share with the approved visitor.",
+      "args": {
+        "artifact": "restricted-voucher-intake",
+        "emails": ["coordinator@example.com"],
+        "role": "viewer",
+        "notify": false
+      },
+      "optional": true
+    },
+    {
+      "operation": "data.rows",
+      "do": "Verify a dummy response is masked.",
+      "args": {
+        "artifact": "restricted-voucher-intake",
+        "limit": 10
+      },
+      "optional": true
+    },
+    {
+      "operation": "tables.define",
+      "do": "For outbound use, preview a secret field in Data.",
+      "args": {
+        "tables": [
+          {
+            "key": "service_credentials",
+            "name": "Service credentials",
+            "fields": [
+              {
+                "name": "api_key",
+                "type": "text",
+                "pii": "secret"
+              }
+            ]
+          }
+        ],
+        "preview": true
+      },
+      "optional": true
+    },
+    {
+      "operation": "secrets.use",
+      "do": "Use the owner-entered record. Wait for host approval.",
+      "args": {
+        "collection": "service_credentials",
+        "entry": "00000000-0000-4000-8000-000000000003",
+        "field": "api_key",
+        "method": "GET",
+        "url": "https://service.example.com/status",
+        "header": {
+          "name": "authorization",
+          "scheme": "Bearer "
+        }
+      },
+      "optional": true
+    }
+  ],
+  "doneWhen": "Intake produces a masked row. Outbound use waits for approval."
+}

@@ -1,0 +1,106 @@
+{
+  "id": "transcript-to-memory",
+  "title": "Save a supplied transcript and its actions in Memory",
+  "intents": [
+    "Archive a project debrief with its follow-up commitments",
+    "Retrieve assignments and decisions from a recorded handover",
+    "File a supplied transcript together with the responsibilities it records"
+  ],
+  "skill": "agent-memory",
+  "notes": [
+    "Use Memory for a supplied transcript. This route starts with text or a file the person already has. Keep unknown owners or dates unset."
+  ],
+  "steps": [
+    {
+      "operation": "memory.list",
+      "do": "Find the intended Memory.",
+      "args": {}
+    },
+    {
+      "operation": "memory.create",
+      "do": "Create a Memory if there is no suitable one. Use its returned ID on later calls.",
+      "args": {
+        "name": "Renewal debriefs",
+        "slug": "renewal-debriefs"
+      },
+      "optional": true
+    },
+    {
+      "operation": "memory.file_upload",
+      "do": "Save the verbatim original and retain its file ref.",
+      "args": {
+        "memory": "renewal-debriefs",
+        "name": "renewal-2028-03-14.txt",
+        "text": "March 14, 2028. Priya: I will revise the staffing forecast by March 17. Diego: I will review the renewal brief by March 21."
+      }
+    },
+    {
+      "operation": "memory.capture",
+      "do": "Capture the people, tasks and decisions with evidence from the transcript. Replace the sample file ref with the returned ref. Report held or skipped changes.",
+      "args": {
+        "memory": "renewal-debriefs",
+        "source": {
+          "kind": "meeting",
+          "title": "Renewal debrief",
+          "occurred_at": "2028-03-14",
+          "ref": "f:12345678",
+          "participants": ["priya", "diego"]
+        },
+        "records": [
+          {
+            "key": "priya",
+            "type": "person",
+            "values": {
+              "name": "Priya"
+            }
+          },
+          {
+            "key": "diego",
+            "type": "person",
+            "values": {
+              "name": "Diego"
+            }
+          },
+          {
+            "key": "staffing",
+            "type": "task",
+            "values": {
+              "name": "Revise the staffing forecast",
+              "assignee": "priya",
+              "due": "2028-03-17"
+            }
+          },
+          {
+            "key": "brief",
+            "type": "task",
+            "values": {
+              "name": "Review the renewal brief",
+              "assignee": "diego",
+              "due": "2028-03-21"
+            }
+          }
+        ],
+        "idempotency_key": "renewal-debrief-2028-03-14"
+      }
+    },
+    {
+      "operation": "memory.recall",
+      "do": "Recall the actions, owners and dates. Check any recorded decisions against the source.",
+      "args": {
+        "memory": "renewal-debriefs",
+        "query": "Priya staffing forecast Diego renewal brief",
+        "budget": 1000
+      }
+    },
+    {
+      "operation": "memory.files",
+      "do": "Read the original using the actual file ref.",
+      "args": {
+        "memory": "renewal-debriefs",
+        "file": "f:12345678",
+        "text": true
+      }
+    }
+  ],
+  "doneWhen": "The original is readable and Memory returns both actions with the correct owners and dates."
+}

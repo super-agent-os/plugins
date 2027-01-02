@@ -1,0 +1,23 @@
+{
+  "id": "record.link",
+  "title": "Attach a link to a record",
+  "intents": [
+    "Attach the proof to this row",
+    "Link this page to a record",
+    "Attach a mail thread to a row"
+  ],
+  "use": "links.add",
+  "steps": [
+    {
+      "operation": "links.add",
+      "do": "Use the existing record id and real target id. Pick page for a saved artifact, file for an uploaded file, mail for a thread, or signature for a signature request.",
+      "args": {
+        "table": "roster",
+        "record": "00000000-0000-4000-8000-000000000001",
+        "kind": "page",
+        "target": "00000000-0000-4000-8000-000000000002"
+      }
+    }
+  ],
+  "doneWhen": "The response confirms the record link."
+}

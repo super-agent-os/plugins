@@ -1,0 +1,38 @@
+{
+  "id": "table.define",
+  "title": "Define a table",
+  "intents": [
+    "Create a table in this workspace",
+    "Define fields for a table",
+    "Set up a table for a roster"
+  ],
+  "use": "tables.define",
+  "steps": [
+    {
+      "operation": "tables.define",
+      "do": "Choose fields from the request. Preview the definition and apply the accepted shape with preview false.",
+      "args": {
+        "preview": true,
+        "tables": [
+          {
+            "key": "roster",
+            "name": "Roster",
+            "fields": [
+              {
+                "name": "name",
+                "type": "text",
+                "pii": "none"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operation": "tables.list",
+      "do": "Check the saved table in the workspace.",
+      "args": {}
+    }
+  ],
+  "doneWhen": "The table list contains the requested table and columns."
+}

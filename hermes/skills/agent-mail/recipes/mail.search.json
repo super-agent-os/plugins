@@ -1,0 +1,16 @@
+{
+  "id": "mail.search",
+  "title": "Find a message",
+  "intents": ["Find a message in my mailbox", "Look for a message in my mail"],
+  "use": "mail.search",
+  "steps": [
+    {
+      "operation": "mail.search",
+      "do": "Use a sender, subject or keyword from the request to narrow the search.",
+      "args": {
+        "query": "invoice"
+      }
+    }
+  ],
+  "doneWhen": "The result identifies the matching message."
+}

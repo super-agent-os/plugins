@@ -1,0 +1,104 @@
+{
+  "id": "page-over-stored-data",
+  "title": "Show a Data table on a live page",
+  "intents": [
+    "Display a live view of existing work orders",
+    "Give dispatchers a current view of the jobs table",
+    "Build a dashboard from authoritative rows that change over time"
+  ],
+  "skill": "collect-responses",
+  "notes": [
+    "Reuse references/tracker.md from collect-responses. The field list selects what the page displays. A published visitor grant permits reads of the whole collection’s published rows and returned fields, subject to masking."
+  ],
+  "steps": [
+    {
+      "operation": "tables.list",
+      "do": "Find the source table in the intended project. Ask which table if multiple match. If the person asked to save new data and no table fits, define the table and write its rows before publishing.",
+      "args": {}
+    },
+    {
+      "operation": "tables.define",
+      "do": "When creating the source, define the columns and their types. Preview the definition, then apply it with preview: false.",
+      "args": {
+        "tables": [
+          {
+            "key": "service_orders",
+            "name": "Service orders",
+            "fields": [
+              {
+                "name": "ticket",
+                "type": "text",
+                "pii": "none"
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "pii": "none"
+              }
+            ]
+          }
+        ],
+        "preview": true
+      },
+      "optional": true
+    },
+    {
+      "operation": "records.write",
+      "do": "Write the supplied source rows to the new table. Check the outcome of each write.",
+      "args": {
+        "table": "service_orders",
+        "records": [
+          {
+            "values": {
+              "ticket": "HVAC-214",
+              "status": "Assigned"
+            }
+          }
+        ]
+      },
+      "optional": true
+    },
+    {
+      "operation": "records.list",
+      "do": "Read a sample to confirm the display fields and filters.",
+      "args": {
+        "table": "service_orders",
+        "limit": 3
+      }
+    },
+    {
+      "operation": "artifacts.publish",
+      "do": "Publish a private page with owner reads and collection visitor reads disabled.",
+      "args": {
+        "slug": "service-order-board",
+        "template": {
+          "slug": "markdown-viewer"
+        },
+        "visibility": "private",
+        "policy": {
+          "collections": [
+            {
+              "key": "service_orders",
+              "owner": "r",
+              "visitors": "none"
+            }
+          ]
+        },
+        "values": {
+          "document": {
+            "title": "Service orders",
+            "markdown": "::data-table[Service orders]{collection=\"service_orders\" fields=\"ticket,status\"}"
+          }
+        }
+      }
+    },
+    {
+      "operation": "artifacts.get",
+      "do": "Verify the saved policy and visibility. Open as owner, then verify a fixture record change appears without republishing. Verify both an admitted non-owner and a denied viewer cannot read the owner-only collection.",
+      "args": {
+        "artifact": "service-order-board"
+      }
+    }
+  ],
+  "doneWhen": "The owner sees the updated stored rows and the owner-only collection endpoint refuses non-owners."
+}

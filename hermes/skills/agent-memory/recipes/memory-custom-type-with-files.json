@@ -1,0 +1,113 @@
+{
+  "id": "memory-custom-type-with-files",
+  "title": "Create a Memory record type and attach its source",
+  "intents": [
+    "Track site inspections with custom fields and supporting files",
+    "Keep original documents alongside structured case records",
+    "Define a record type and attach each supporting document"
+  ],
+  "skill": "agent-memory",
+  "notes": [
+    "For a binary original, reserve with the exact byte count and PUT the bytes using a client that can upload. If the client cannot transfer the file, give the person the Memory Files page. Verify storage before linking either way."
+  ],
+  "steps": [
+    {
+      "operation": "memory.create",
+      "do": "Create a Memory if the person has no suitable one. Reuse the returned ID for subsequent calls.",
+      "args": {
+        "name": "Office inspections",
+        "slug": "office-inspections"
+      },
+      "optional": true
+    },
+    {
+      "operation": "memory.schema_change",
+      "do": "Use super_run_destructive with user authorization to add the record type and fields. Memory field definitions use key.",
+      "args": {
+        "memory": "office-inspections",
+        "changes": [
+          {
+            "op": "add_table",
+            "table": "inspections",
+            "name": "Inspections",
+            "display_field": "name",
+            "fields": [
+              {
+                "key": "name",
+                "type": "text",
+                "label": "Location",
+                "required": true
+              },
+              {
+                "key": "floor",
+                "type": "text"
+              },
+              {
+                "key": "inspected_on",
+                "type": "date"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operation": "memory.schema",
+      "do": "Check the saved type and field keys before capture.",
+      "args": {
+        "memory": "office-inspections"
+      }
+    },
+    {
+      "operation": "memory.file_upload",
+      "do": "Store the original text and retain the returned file.ref.",
+      "args": {
+        "memory": "office-inspections",
+        "name": "loading-dock.txt",
+        "text": "The loading dock exit is clear."
+      }
+    },
+    {
+      "operation": "memory.capture",
+      "do": "Replace the sample source ref with the file ref returned by upload. Retain the record ref. Report any held or skipped capture.",
+      "args": {
+        "memory": "office-inspections",
+        "source": {
+          "kind": "file",
+          "ref": "f:12345678"
+        },
+        "records": [
+          {
+            "key": "loading-dock",
+            "type": "inspections",
+            "values": {
+              "name": "Loading dock",
+              "floor": "Ground",
+              "inspected_on": "2028-03-14"
+            }
+          }
+        ],
+        "idempotency_key": "dock-inspection-2028-03-14"
+      }
+    },
+    {
+      "operation": "memory.get",
+      "do": "Read the new record by its returned ref with versions enabled. Check the fields and source evidence.",
+      "args": {
+        "memory": "office-inspections",
+        "ref": "x:12345678",
+        "versions": true
+      }
+    },
+    {
+      "operation": "memory.files",
+      "do": "Read the original by the returned file ref and follow next_offset as needed.",
+      "args": {
+        "memory": "office-inspections",
+        "file": "f:12345678",
+        "text": true
+      }
+    }
+  ],
+  "doneWhen": "The saved schema, record fields, file source evidence and original text agree."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "record.write",
+  "title": "Save rows in a table",
+  "intents": ["Add records to a table", "Add rows here", "Save entries in this table"],
+  "use": "records.write",
+  "steps": [
+    {
+      "operation": "records.list",
+      "do": "Read a sample and confirm the column keys before writing.",
+      "args": {
+        "table": "roster",
+        "limit": 3
+      }
+    },
+    {
+      "operation": "records.write",
+      "do": "Replace the sample values with the supplied rows. Check each outcome.",
+      "args": {
+        "table": "roster",
+        "records": [
+          {
+            "values": {
+              "name": "Sample"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "doneWhen": "Each supplied row has a successful outcome."
+}
